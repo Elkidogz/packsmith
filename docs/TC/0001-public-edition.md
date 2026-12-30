@@ -44,3 +44,5 @@ Opened 2026-12-30 09:54. Status: in progress.
 - **Plan:** the name in `plugin.json` and `LICENSE`; the author's own GitHub no-reply address on every commit, rewriting the earlier ones
   (nothing was pushed). The leak gate accepts the name on those two lines and as a commit author, and nowhere else. No design vet: trivial.
 - **Checks:** file trees unchanged by the rewrite; the gate passes on files and history, and fails on the name planted in another file.
+- **Result:** as planned; trees, dates and messages are the same before and after the rewrite. The gate passes, and fails in a scratch clone
+  on the name planted in the README and on a commit by a lookalike author.
