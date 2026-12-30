@@ -264,17 +264,22 @@ def summary_lines(head: str, rows: list, reserve: int = 0) -> list:
     return out
 
 
+def not_validated(rows) -> list:
+    """The checks whose tool is not configured (Run.row keeps the flag in the row's detail)."""
+    return [r["scenario"] for r in rows if (r.get("detail") or {}).get("not_validated")]
+
+
 def exit_code(rows, level="") -> int:
     if any(r["verdict"] == "ERROR" for r in rows):
         return 3
-    if level == "release" and any(r.get("not_validated") for r in rows):
+    if level == "release" and not_validated(rows):
         return 1                                       # a release needs every check to have run
     return 1 if any(r["verdict"] in ("FAIL", "NOTRUN") for r in rows) else 0
 
 
 def verdict_line(rows, level: str) -> str:
     """The one line that says how it went: a check that did not run is always named."""
-    skipped = [r["scenario"] for r in rows if r.get("not_validated")]
+    skipped = not_validated(rows)
     code = exit_code(rows, level)
     word = {0: "PASSED", 1: "NOT PASSED", 3: "ERROR"}[code]
     return f"result: {word}" + (f"; NOT VALIDATED (tool not configured): {', '.join(skipped)}" if skipped else "")

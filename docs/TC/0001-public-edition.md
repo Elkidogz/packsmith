@@ -11,3 +11,21 @@ Opened 2026-12-30 09:54. Status: in progress.
 - **Design Vet:** 255k tokens (advisor 129k, adversary 126k), both REJECT with fixes, all taken - caught: an explicit file
   manifest, reuse of the existing leak checker, a skipped check must never read as a pass (release level), author names in
   git history, tests from a relocated clean install, reference and import checks, vendored-code origins.
+- **Result:** 11 agents, 5 skills, their scripts, references, templates, tests and the worked example. `load_test.py` is new: it loads one
+  pack on a throwaway server, in place of a private tool. The leak gate passes on the tree and the history, and fails on a planted name,
+  email, home path and change number. From a clone in another folder with an empty home: the trial example read back 13 of 13 checks on a 26.4
+  server, and a pack from `dp_new.py` with one tree from `tree_builder.py` built, loaded and passed `dp_test --level full`.
+
+## Defect 1: a release passed without its static check
+- **Symptom:** a full run with no static checker ended in a plain `result: PASSED`.
+- **Root cause:** `Run.row` keeps extra fields in the row's `detail`; `exit_code` and `verdict_line` looked for `not_validated` on the row itself.
+- **Introduced by:** revision 1. **Found by:** the real server run; no test covered the result line.
+- **Fix:** one helper, `not_validated(rows)`, reads the detail. **Prevention:** `NotValidated` in `tests/test_dp_test.py` makes its rows with
+  the real `s_static` and `Run.row`, and fails on the old code.
+
+## Defect 2: tests crashed when settings were missing
+- **Symptom:** 20 failures and 36 errors in a clean clone with no settings.
+- **Root cause:** tests that read vanilla reports had no skip; two tests that fake a server boot relied on the EULA setting.
+- **Introduced by:** revision 1, which took the built-in paths away. **Found by:** the clean-clone run.
+- **Fix:** those tests skip and are counted; the two set the EULA value themselves, for a fake jar that never starts. **Prevention:** run the
+  suite with and without settings before a release.

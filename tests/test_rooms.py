@@ -25,6 +25,7 @@ for _p in (SCRIPTS / "vendor", SCRIPTS, EXAMPLE):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+import _config  # noqa: E402
 import contract as C  # noqa: E402
 import rooms as R  # noqa: E402
 import structure_writer as SW  # noqa: E402
@@ -148,6 +149,7 @@ def tearDownModule():
             shutil.rmtree(_CACHE[k][3], ignore_errors=True)
 
 
+@unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
 class Catalogue(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -316,6 +318,7 @@ class Catalogue(unittest.TestCase):
                     self.assertIn("minecraft:lava", {self.pal.name(int(i)) for i in np.unique(v.model)})
 
 
+@unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
 class Negative(unittest.TestCase):
     """Each must be refused: by rooms.check, by the Room canvas, or by kit.build."""
 
@@ -407,6 +410,7 @@ class Negative(unittest.TestCase):
         self.assertIn("T13", msg)
 
 
+@unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
 class KitBench(unittest.TestCase):
     """kit.build over the bench: every variant of every kind checked by the kit in its slot (T2 for every placement and
     variant, T3, T6, T8, T11, T13, openings, anchors, loot references) and written."""

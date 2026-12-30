@@ -18,6 +18,7 @@ VENDOR = SCRIPTS / "vendor"
 sys.path.insert(0, str(SCRIPTS))
 sys.path.insert(0, str(VENDOR))
 
+import _config  # noqa: E402
 import structure_writer as SW  # noqa: E402
 import test_server  # noqa: E402
 from anvil import nbt  # noqa: E402
@@ -92,6 +93,7 @@ class TestIsolatePrune(unittest.TestCase):
         self.assertRegex(run.name, "^" + self.P + "[a-z0-9_]{8}$")   # the shape the prune matches is what mkdtemp makes
 
 
+@unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
 class TestTrialKeyColour(unittest.TestCase):
     """a key colour that is not a chat colour or #RRGGBB is refused; good colours still build."""
     SPEC = HERE.parent / "templates" / "trial_spec.example.json"

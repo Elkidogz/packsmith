@@ -7,6 +7,7 @@ point --out INSIDE this repo and assert that nothing is written there.
 import hashlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -14,6 +15,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 SCRIPTS = HERE.parent / "scripts"
@@ -386,6 +388,9 @@ class TestTestServerIsolation(Temp):
         self.assertEqual(s.rport, 40001)
 
     def test_a_folder_that_cannot_be_cleared_is_refused_with_a_way_out(self):
+        eula = mock.patch.dict(os.environ, {"PACKSMITH_ACCEPT_EULA": "true"})          # the jar is an empty file: no server starts
+        eula.start()
+        self.addCleanup(eula.stop)
         jar = self.tmp / "server.jar"
         jar.write_bytes(b"")
         run_dir = self.tmp / "run"

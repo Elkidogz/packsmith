@@ -4,7 +4,9 @@ import json
 import os
 import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 import zipfile
 from pathlib import Path
 
@@ -680,6 +682,33 @@ class BiomeNearTest(unittest.TestCase):
             column = {48 + 4 * i: full(n) for i, n in enumerate(col.split(","))}
             want = "exact" if column[64] == b else "edge"
             self.assertEqual(self.v(column, 64, b), want, b)
+
+
+class NotValidated(unittest.TestCase):
+    """A check whose tool is not configured is named in the result, and a release without it is not passed. The rows are
+    made by Run.row and s_static themselves: a flag kept in the wrong place passed when rows were written by hand."""
+
+    def rows(self):
+        run = types.SimpleNamespace(rows=[], log=lambda *a: None)
+        run.row = lambda *a, **k: T.Run.row(run, *a, **k)
+        with mock.patch.object(T._config, "path", lambda k: None):
+            T.s_static(run, {"zip": Path("x.zip"), "mc": "26.4", "cfg": {}, "extras": []})
+        run.row("load", "PASS", "booted")
+        return run.rows
+
+    def test_a_round_names_it(self):
+        rows = self.rows()
+        self.assertEqual(T.exit_code(rows, "round"), 0)
+        self.assertRegex(T.verdict_line(rows, "round"), "^result: PASSED; NOT VALIDATED .*: static$")
+
+    def test_a_release_is_not_passed(self):
+        rows = self.rows()
+        self.assertEqual(T.exit_code(rows, "release"), 1)
+        self.assertRegex(T.verdict_line(rows, "release"), "^result: NOT PASSED; NOT VALIDATED .*: static$")
+
+    def test_with_every_check_run_a_release_passes(self):
+        rows = [r for r in self.rows() if r["scenario"] != "static"]
+        self.assertEqual((T.exit_code(rows, "release"), T.verdict_line(rows, "release")), (0, "result: PASSED"))
 
 
 if __name__ == "__main__":

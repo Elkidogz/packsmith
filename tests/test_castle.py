@@ -19,6 +19,7 @@ EXAMPLE = HERE.parent / "examples" / "nether_castle"
 for _p in (EXAMPLE, SCRIPTS, SCRIPTS / "vendor"):
     sys.path.insert(0, str(_p))
 
+import _config  # noqa: E402
 import castle as K  # noqa: E402
 import contract as C  # noqa: E402
 import structure_writer as SW  # noqa: E402
@@ -640,6 +641,7 @@ class TestRefusals(unittest.TestCase):
 
 
 # ---------------------------------------------------------------- the kit's checks on a shell
+@unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
 class TestKit(unittest.TestCase):
     """The kit (proc/kit.py) on one blueprint with stand-in rooms (castle.standins): real mazes and puzzles, AIR
     volumes for the other kinds (they fail T2 wherever the shell is not AIR), cones for the caps."""

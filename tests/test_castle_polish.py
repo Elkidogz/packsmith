@@ -18,6 +18,7 @@ for _p in (EXAMPLE, SCRIPTS, SCRIPTS / "vendor"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
+import _config  # noqa: E402
 import castle as K  # noqa: E402
 import contract as C  # noqa: E402
 import mazes  # noqa: E402
@@ -273,6 +274,7 @@ class TestFloors(unittest.TestCase):
                 self.assertFalse(set(props) & {"axis", "facing", "rotation"}, (cs.name, label, n))
 
 
+@unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
 class TestRooms(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

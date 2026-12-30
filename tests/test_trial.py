@@ -2,6 +2,7 @@
 import copy
 import io
 import json
+import os
 import re
 import shutil
 import sys
@@ -9,11 +10,13 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).resolve().parent
 SCRIPTS = HERE.parent / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
+import _config  # noqa: E402
 import scaffold_trial  # noqa: E402
 import trial_readback  # noqa: E402
 
@@ -52,6 +55,7 @@ class TestScaffoldTrial(Temp):
         p.write_text(json.dumps(spec), encoding="utf-8")
         return run(scaffold_trial.main, str(p), "--out", str(self.tmp / "out"), *extra)
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_example_writes_one_line_setblocks_and_shared_key_components(self):
         code, out = self.go(self.spec())
         self.assertEqual(code, 0, out)
@@ -79,31 +83,37 @@ class TestScaffoldTrial(Temp):
         self.assertIn(needle, out)
         self.assertFalse((self.tmp / "out").exists(), "refused before staging")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_misspelled_config_field_refused(self):
         s = self.spec()
         s["spawners"][0]["normal"]["simultanious_mobs"] = 2.0
         self.refused(s, "'simultanious_mobs' is not a TrialSpawnerConfig field")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_block_entity_field_in_config_refused(self):
         s = self.spec()
         s["spawners"][0]["normal"]["required_player_range"] = 14
         self.refused(s, "'required_player_range' is not a TrialSpawnerConfig field")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_entity_extra_key_refused_c337(self):
         s = self.spec()
         s["spawners"][0]["normal"]["spawn_potentials"][1]["data"]["entity"]["Tags"] = ["x"]
         self.refused(s, "skips finalizeSpawn")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_display_loot_table_refused(self):
         s = self.spec()
         s["vaults"][0]["display_loot_table"] = "minecraft:chests/trial_chambers/reward"
         self.refused(s, "'display_loot_table' is not a vault config field")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_missing_loot_table_refused(self):
         s = self.spec()
         s["vaults"][1]["loot_table"] = "packsmith:nope/missing"
         self.refused(s, "loot table packsmith:nope/missing does not exist")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_missing_eject_and_ominous_drop_refused(self):
         s = self.spec()
         del s["spawners"][0]["ominous"]["items_to_drop_when_ominous"]
@@ -112,11 +122,13 @@ class TestScaffoldTrial(Temp):
         del s["spawners"][0]["normal"]["loot_tables_to_eject"]
         self.refused(s, "loot_tables_to_eject is required")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_ranges_refused(self):
         s = self.spec()
         s["vaults"][0]["activation_range"] = 9.0
         self.refused(s, "activation_range <= deactivation_range")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_bad_mob_and_zero_count_refused(self):
         s = self.spec()
         s["spawners"][0]["normal"]["spawn_potentials"][0]["data"]["entity"]["id"] = "minecraft:frost_dragon"
@@ -125,6 +137,7 @@ class TestScaffoldTrial(Temp):
         s["spawners"][0]["normal"]["total_mobs"] = 0
         self.refused(s, "total_mobs must be at least 1")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_key_graph(self):
         s = self.spec()
         s["vaults"][0]["gives_keys"] = ["crypt_key", "vault_key"]          # gives its own key
@@ -138,6 +151,7 @@ class TestScaffoldTrial(Temp):
         s["spawners"][0]["ominous"]["loot_tables_to_eject"] = [{"data": "minecraft:spawners/ominous/trial_chamber/consumables", "weight": 1}]
         self.refused(s, "the key never drops")
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_gate_b_r3_reproductions_refused(self):
         """Each was a 10/10 read-back PASS or a server that would not start."""
         s = self.spec()
@@ -175,6 +189,7 @@ class TestScaffoldTrial(Temp):
         code, out = self.go(s)                                                            # vanilla's own pair (last: it writes)
         self.assertEqual(code, 0, out)
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_registry_recheck_sees_a_staged_typo(self):
         code, out = self.go(self.spec())
         self.assertEqual(code, 0, out)
@@ -226,6 +241,7 @@ class TestR6Defects(Temp):
         with self.assertRaises(trial_readback.Conflict):
             trial_readback.make_zip(st.resolve(), [pk.resolve()])
 
+    @unittest.skipUnless(_config.get("vanilla_reports"), "needs the vanilla_reports setting")
     def test_r5_finds_a_reward_table_that_is_not_there(self):
         """reproduced: a vault's reward is resolved only when used, so must check it."""
         sp = json.loads(TSPEC.read_text(encoding="utf-8"))
@@ -250,6 +266,9 @@ class TestR6Defects(Temp):
         self.assertIn("Pass the same folders", msg)
 
     def test_test_server_structures_flag(self):
+        eula = mock.patch.dict(os.environ, {"PACKSMITH_ACCEPT_EULA": "true"})          # the jar is an empty file: no server starts
+        eula.start()
+        self.addCleanup(eula.stop)
         """structure generation follows the flag; the default stays off (unchanged for every other boot)."""
         import test_server
         on, off = test_server.properties("p.zip", structures=True), test_server.properties("p.zip")

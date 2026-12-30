@@ -1,4 +1,5 @@
 .claude-plugin/plugin.json
+.gitattributes
 .gitignore
 MANIFEST.txt
 PLAN.md
