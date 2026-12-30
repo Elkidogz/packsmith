@@ -1,6 +1,7 @@
 .claude-plugin/plugin.json
 .gitattributes
 .gitignore
+LICENSE
 MANIFEST.txt
 PLAN.md
 README.md

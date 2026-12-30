@@ -29,3 +29,11 @@ Opened 2026-12-30 09:54. Status: in progress.
 - **Introduced by:** revision 1, which took the built-in paths away. **Found by:** the clean-clone run.
 - **Fix:** those tests skip and are counted; the two set the EULA value themselves, for a fake jar that never starts. **Prevention:** run the
   suite with and without settings before a release.
+
+## Revision 2: MIT licence
+- **Reason:** the user chose MIT. Without a licence nobody may reuse the plugin, and the plugin directory refuses it.
+- **Plan:** a `LICENSE` file, `"license": "MIT"` in `plugin.json`, a line in the README, `LICENSE` in the manifest.
+  `docs/ORIGINS.md` lists no third-party code, so one licence covers every file. No design vet: a trivial change.
+- **Checks:** the leak gate fails while `LICENSE` is missing from the manifest and passes once it is listed; the plugin validates.
+- **Result:** as planned. Gate failed on the unlisted `LICENSE`, then passed; the plugin validates and the directory's licence objection is
+  gone (it still asks for an icon); tests with no settings: 582 passed, 0 failed, 91 skipped.

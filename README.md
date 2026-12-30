@@ -109,4 +109,4 @@ python tools/run_tests.py            # all tests, side by side; those that need 
 python tools/leak_gate.py            # nothing private may be published; needs your own _private/denylist.txt
 ```
 
-Where the vendored files came from is in `docs/ORIGINS.md`. Not affiliated with Mojang or Microsoft.
+MIT licence: see `LICENSE`. Where the vendored files came from is in `docs/ORIGINS.md`. Not affiliated with Mojang or Microsoft.
