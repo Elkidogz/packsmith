@@ -37,3 +37,10 @@ Opened 2026-12-30 09:54. Status: in progress.
 - **Checks:** the leak gate fails while `LICENSE` is missing from the manifest and passes once it is listed; the plugin validates.
 - **Result:** as planned. Gate failed on the unlisted `LICENSE`, then passed; the plugin validates and the directory's licence objection is
   gone (it still asks for an icon); tests with no settings: 582 passed, 0 failed, 91 skipped.
+
+## Revision 3: the author's public name
+- **Reason:** the author name and commit address were placeholders, and the address could belong to someone else. The user chose their
+  public name.
+- **Plan:** the name in `plugin.json` and `LICENSE`; the author's own GitHub no-reply address on every commit, rewriting the earlier ones
+  (nothing was pushed). The leak gate accepts the name on those two lines and as a commit author, and nowhere else. No design vet: trivial.
+- **Checks:** file trees unchanged by the rewrite; the gate passes on files and history, and fails on the name planted in another file.

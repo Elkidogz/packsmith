@@ -18,5 +18,15 @@
   "file": "tests/test_leak_check.py",
   "text": "noise = b\"OggS\\0\\xff$D4-G\\xff5@ci.Um\\xffGh-9\\xfe%D4:\\x00D62\\xffR72:\\xff\"     # measured in a pack's music: none of these is a leak",
   "reason": "random bytes that only look like an address"
+ },
+ {
+  "file": ".claude-plugin/plugin.json",
+  "text": "\"name\": \"Elkidogz\"",
+  "reason": "the author's chosen public name"
+ },
+ {
+  "file": "LICENSE",
+  "text": "Copyright (c) 2026 Elkidogz",
+  "reason": "the author's chosen public name"
  }
 ]
