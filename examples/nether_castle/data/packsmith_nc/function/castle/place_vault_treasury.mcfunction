@@ -1,0 +1,2 @@
+# Made by packsmith scaffold_trial.py from the 'castle' spec. One command per line.
+setblock ~ ~ ~ minecraft:vault[ominous=false]{config:{key_item:{id:"minecraft:trial_key",count:1,components:{"minecraft:item_name":{text:"Castle Key",color:"gold"},"minecraft:custom_data":{packsmith_key:"castle_key"}}},loot_table:"packsmith_nc:vaults/treasury",activation_range:4.0d,deactivation_range:4.5d}} replace

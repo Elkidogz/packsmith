@@ -1,0 +1,15 @@
+# {{PACK}}: working notes
+
+{{TITLE}} (working name): a Minecraft Java {{MC}} datapack. {{SUMMARY}}
+
+- Namespace `{{NS}}`. Source: `src/` (`src/pack.mcmeta`, `src/data/{{NS}}/`).
+- Build: `python -I -X utf8 scripts/build.py <version>`. The zip goes to `dist/` as `{{ZIPNAME}}_{{MC}}.<version>.zip`;
+  older builds move to `dist/prev/`.
+- Design first: `research/` (refs, `findings.md`) and `design/` are the dp-design skill's record. They never ship.
+- Test: `tests/dp_test.json`, run by the pack-tester agent. The first run is `--level full`, because a round needs a
+  base zip to compare with.
+- **One test world for this pack: `{{WORLD}}`.** Make it once, in the game; after that every build goes in with
+  `dp_test.py run ... --install`. Never make a new world per build.
+- Every room, storey and wall-walk can be walked to from the entrance. Houses and towers get overhanging roofs.
+- Names, lore and books are the user's. Anything written by an AI is a draft until the user approves it.
+- Run Python as `python -I -X utf8`.

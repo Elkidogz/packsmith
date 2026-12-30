@@ -1,0 +1,28 @@
+{
+  "ns": "packsmith",
+  "id": "ember_warden",
+  "name": "The Ember Warden",
+  "color": "red",
+  "mob": "minecraft:wither_skeleton",
+  "health": 300,
+  "scale": 1.6,
+  "attack": 10,
+  "armor": 8,
+  "equipment": {"mainhand": "minecraft:netherite_sword"},
+  "leash": 32,
+  "idle_withdraw": 1200,
+  "awaken_ticks": 60,
+  "phases": [
+    {"at": 0.66, "title": "The forge-fire wakes", "effects": [["minecraft:speed", 1]]},
+    {"at": 0.33, "title": "The Warden burns", "effects": [["minecraft:resistance", 0], ["minecraft:strength", 1]],
+     "adds": {"mob": "minecraft:blaze", "count": 2}}
+  ],
+  "call": {"block": "minecraft:respawn_anchor"},
+  "loot": [
+    {"item": "minecraft:netherite_scrap", "count": 2},
+    {"item": "minecraft:blaze_rod", "count": 4, "name": "Ember of the Warden"}
+  ],
+  "books": [],
+  "moon_only": false,
+  "moonlit": {"health_mult": 1.5, "effects": [["minecraft:resistance", 0], ["minecraft:strength", 0]]}
+}

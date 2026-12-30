@@ -1,0 +1,20 @@
+{
+  "_doc": "dp_test file for {{TITLE}}. Rules: test_rulebook.md; scenarios: build_scenarios.md. After the first build run dp_test.py init . --zip dist/<zip> --out <scratch> and copy its structures and boss probes in here. Set expect counts only once a person has checked them.",
+  "pack": "{{PACK}}",
+  "zip": "dist/{{ZIPNAME}}_{{MC}}.*.zip",
+  "previous_zip": null,
+  "first_release": true,
+  "mc": "{{MC}}",
+  "extra_zips": [],
+  "build_types": {{BUILD_TYPES_JSON}},
+  "structures": [],
+  "probes": [],
+  "manual": [],
+  "install": {
+    "world": "{{WORLD}}",
+    "replace": [
+      "{{ZIPNAME}}_*.zip"
+    ]
+  },
+  "skip": []
+}

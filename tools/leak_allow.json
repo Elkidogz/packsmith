@@ -1,0 +1,22 @@
+[
+ {
+  "file": "scripts/leak_check.py",
+  "text": "\"local path\": r\"(?i)[a-z]:[\\\\/]+users[\\\\/]|/(?:c|d|mnt)/users/|/users/\\w|onedrive|appdata[\\\\/]|/home/\\w|/tmp/\",",
+  "reason": "the checker's own pattern for a synced folder"
+ },
+ {
+  "file": "tests/test_leak_check.py",
+  "text": "\"# /home/someone\", \"# in OneDrive\", \"# written by claude\", \"# MCDDD\",",
+  "reason": "a sample the checker must catch"
+ },
+ {
+  "file": "tests/test_leak_check.py",
+  "text": "rc, out = self.with_entry(\"assets/x/sounds/a.ogg\", ogg(b\"DESCRIPTION=made with suno; id=abc\"))",
+  "reason": "a sample the checker must catch"
+ },
+ {
+  "file": "tests/test_leak_check.py",
+  "text": "noise = b\"OggS\\0\\xff$D4-G\\xff5@ci.Um\\xffGh-9\\xfe%D4:\\x00D62\\xffR72:\\xff\"     # measured in a pack's music: none of these is a leak",
+  "reason": "random bytes that only look like an address"
+ }
+]

@@ -1,0 +1,44 @@
+"""Zip src/ into dist/{{ZIPNAME}}_{{MC}}.<version>.zip. Older zips in dist/ move to dist/prev/ (dp_test's zip glob
+must match one file). Dotfiles, research/ and design/ never go in. A pack with a generator replaces this script.
+
+    python -I -X utf8 scripts/build.py 0.1.0
+"""
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+PACK = Path(__file__).resolve().parent.parent
+SRC = PACK / "src"
+DIST = PACK / "dist"
+STEM = "{{ZIPNAME}}_{{MC}}"
+
+
+def main() -> int:
+    if len(sys.argv) != 2 or not re.fullmatch(r"\d+\.\d+\.\d+", sys.argv[1]):
+        print("usage: build.py <version, e.g. 0.1.0>")
+        return 2
+    if not (SRC / "pack.mcmeta").is_file():
+        print(f"build: no {SRC / 'pack.mcmeta'}")
+        return 2
+    out = DIST / f"{STEM}.{sys.argv[1]}.zip"
+    if out.exists() or (DIST / "prev" / out.name).exists():
+        print(f"build: {out.name} already exists; give a new version")
+        return 2
+    DIST.mkdir(exist_ok=True)
+    for old in DIST.glob(f"{STEM}.*.zip"):
+        (DIST / "prev").mkdir(exist_ok=True)
+        old.replace(DIST / "prev" / old.name)
+        print(f"moved {old.name} -> dist/prev/")
+    files = sorted(p for p in SRC.rglob("*") if p.is_file()
+                   and not any(part.startswith(".") or part in ("research", "design")
+                               for part in p.relative_to(SRC).parts))
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for p in files:
+            z.write(p, p.relative_to(SRC).as_posix())
+    print(f"built {out} ({len(files)} files)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

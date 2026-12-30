@@ -1,0 +1,9 @@
+{
+  "name": "packsmith",
+  "version": "0.1.0",
+  "description": "Build Minecraft Java datapacks (26.3 and 26.4): agents for jigsaw structures, interiors, trees, worldgen, puzzles, bosses, loot and trial chambers; skills for starting a pack, designing it, writing its functions and worldgen, and testing it on a real headless server. Every script also runs on its own from a command line. Worked example: a procedural Nether castle.",
+  "author": {
+    "name": "Packsmith"
+  },
+  "keywords": ["boss", "datapack", "dimension", "jigsaw", "loot", "minecraft", "procedural", "puzzle", "redstone", "testing", "trees", "trial-spawner", "vault", "worldgen"]
+}

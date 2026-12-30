@@ -1,0 +1,59 @@
+{
+  "ns": "packsmith",
+  "id": "deepfrost_crypt",
+  "keys": [
+    {"id": "crypt_key", "base": "minecraft:trial_key", "name": "Deepfrost Crypt Key", "color": "aqua",
+     "lore": ["Cold iron, stamped with a broken ring."], "source": "spawner:frost_archers"},
+    {"id": "vault_key", "base": "minecraft:ominous_trial_key", "name": "Regent's Vault Key", "color": "dark_aqua",
+     "source": "vault:crypt_vault"}
+  ],
+  "spawners": [
+    {
+      "id": "frost_archers",
+      "required_player_range": 16,
+      "target_cooldown_length": 24000,
+      "normal": {
+        "spawn_range": 4,
+        "total_mobs": 6.0,
+        "simultaneous_mobs": 2.0,
+        "simultaneous_mobs_added_per_player": 0.5,
+        "total_mobs_added_per_player": 1.0,
+        "ticks_between_spawn": 40,
+        "spawn_potentials": [
+          {"data": {"entity": {"id": "minecraft:stray"},
+                    "equipment": {"loot_table": "minecraft:equipment/trial_chamber_ranged", "slot_drop_chances": 0.0}},
+           "weight": 3},
+          {"data": {"entity": {"id": "minecraft:skeleton"}}, "weight": 1}
+        ],
+        "loot_tables_to_eject": [
+          {"data": "packsmith:deepfrost_crypt/keys/crypt_key", "weight": 1},
+          {"data": "minecraft:spawners/trial_chamber/consumables", "weight": 3}
+        ]
+      },
+      "ominous": {
+        "spawn_range": 4,
+        "total_mobs": 8.0,
+        "simultaneous_mobs": 3.0,
+        "simultaneous_mobs_added_per_player": 0.5,
+        "total_mobs_added_per_player": 1.0,
+        "ticks_between_spawn": 30,
+        "spawn_potentials": [
+          {"data": {"entity": {"id": "minecraft:stray"},
+                    "equipment": {"loot_table": "minecraft:equipment/trial_chamber_ranged", "slot_drop_chances": 0.0}},
+           "weight": 1}
+        ],
+        "loot_tables_to_eject": [
+          {"data": "packsmith:deepfrost_crypt/keys/crypt_key", "weight": 1},
+          {"data": "minecraft:spawners/ominous/trial_chamber/consumables", "weight": 3}
+        ],
+        "items_to_drop_when_ominous": "minecraft:spawners/trial_chamber/items_to_drop_when_ominous"
+      }
+    }
+  ],
+  "vaults": [
+    {"id": "crypt_vault", "key": "crypt_key", "loot_table": "minecraft:chests/trial_chambers/reward",
+     "activation_range": 3.5, "deactivation_range": 5.0, "gives_keys": ["vault_key"]},
+    {"id": "regent_vault", "key": "vault_key", "ominous": true, "loot_table": "minecraft:chests/trial_chambers/reward_ominous",
+     "activation_range": 3.0, "deactivation_range": 6.0}
+  ]
+}

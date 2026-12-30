@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:trial_key",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:item_name": {
+                "text": "Castle Key",
+                "color": "gold"
+              },
+              "minecraft:custom_data": {
+                "packsmith_key": "castle_key"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

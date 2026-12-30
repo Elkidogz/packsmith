@@ -1,0 +1,218 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather_helmet",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:fire_protection": 4,
+                "minecraft:respiration": 3
+              }
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "packsmith_set": "nc_elite",
+                  "slot": "head"
+                },
+                "minecraft:dyed_color": 2829099,
+                "minecraft:custom_name": {
+                  "text": "Elite Helm",
+                  "italic": false,
+                  "color": "gold"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Elite set",
+                    "italic": false,
+                    "color": "dark_red"
+                  }
+                ],
+                "minecraft:attribute_modifiers": [
+                  {
+                    "type": "minecraft:armor",
+                    "amount": 2,
+                    "slot": "head",
+                    "operation": "add_value",
+                    "id": "packsmith_nc:nc_elite/head_armor"
+                  },
+                  {
+                    "type": "minecraft:armor_toughness",
+                    "amount": 1,
+                    "slot": "head",
+                    "operation": "add_value",
+                    "id": "packsmith_nc:nc_elite/head_toughness"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather_chestplate",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:fire_protection": 4,
+                "minecraft:thorns": 3
+              }
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "packsmith_set": "nc_elite",
+                  "slot": "chest"
+                },
+                "minecraft:dyed_color": 13120030,
+                "minecraft:custom_name": {
+                  "text": "Elite Chestguard",
+                  "italic": false,
+                  "color": "gold"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Elite set",
+                    "italic": false,
+                    "color": "dark_red"
+                  }
+                ],
+                "minecraft:attribute_modifiers": [
+                  {
+                    "type": "minecraft:armor",
+                    "amount": 5,
+                    "slot": "chest",
+                    "operation": "add_value",
+                    "id": "packsmith_nc:nc_elite/chest_armor"
+                  },
+                  {
+                    "type": "minecraft:armor_toughness",
+                    "amount": 1,
+                    "slot": "chest",
+                    "operation": "add_value",
+                    "id": "packsmith_nc:nc_elite/chest_toughness"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather_leggings",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:fire_protection": 4,
+                "minecraft:swift_sneak": 3
+              }
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "packsmith_set": "nc_elite",
+                  "slot": "legs"
+                },
+                "minecraft:dyed_color": 2829099,
+                "minecraft:custom_name": {
+                  "text": "Elite Leggings",
+                  "italic": false,
+                  "color": "gold"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Elite set",
+                    "italic": false,
+                    "color": "dark_red"
+                  }
+                ],
+                "minecraft:attribute_modifiers": [
+                  {
+                    "type": "minecraft:armor",
+                    "amount": 4,
+                    "slot": "legs",
+                    "operation": "add_value",
+                    "id": "packsmith_nc:nc_elite/legs_armor"
+                  },
+                  {
+                    "type": "minecraft:armor_toughness",
+                    "amount": 1,
+                    "slot": "legs",
+                    "operation": "add_value",
+                    "id": "packsmith_nc:nc_elite/legs_toughness"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather_boots",
+          "weight": 1,
+          "modifier": [
+            {
+              "type": "minecraft:set_enchantments",
+              "enchantments": {
+                "minecraft:fire_protection": 4,
+                "minecraft:soul_speed": 3
+              }
+            },
+            {
+              "type": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "packsmith_set": "nc_elite",
+                  "slot": "feet"
+                },
+                "minecraft:dyed_color": 13120030,
+                "minecraft:custom_name": {
+                  "text": "Elite Boots",
+                  "italic": false,
+                  "color": "gold"
+                },
+                "minecraft:lore": [
+                  {
+                    "text": "Elite set",
+                    "italic": false,
+                    "color": "dark_red"
+                  }
+                ],
+                "minecraft:attribute_modifiers": [
+                  {
+                    "type": "minecraft:armor",
+                    "amount": 2,
+                    "slot": "feet",
+                    "operation": "add_value",
+                    "id": "packsmith_nc:nc_elite/feet_armor"
+                  },
+                  {
+                    "type": "minecraft:armor_toughness",
+                    "amount": 1,
+                    "slot": "feet",
+                    "operation": "add_value",
+                    "id": "packsmith_nc:nc_elite/feet_toughness"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

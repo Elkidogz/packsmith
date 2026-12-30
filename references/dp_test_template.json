@@ -1,0 +1,101 @@
+{
+  "_doc": "dp_test file, one per pack at PACK/tests/dp_test.json; `dp_test.py init PACK` drafts it. Paths are relative to the pack folder. Rules: test_rulebook.md; scenarios: build_scenarios.md. Delete _draft once every value is checked. Keys not shown here are refused.",
+  "_draft": true,
+  "pack": "example_pack",
+  "zip": "dist/Example_Pack_26.4.*.zip",
+  "previous_zip": "release/published/Example_Pack_26.4.1.0.0.zip",
+  "previous_zip_sha1": "the sha1 the platform lists for that file (Modrinth: files[].hashes.sha1)",
+  "first_release": false,
+  "design_legacy": {
+    "quote": "user, YYYY-MM-DD: \"...\" (only for a pack released without the dp-design record; otherwise delete this key)"
+  },
+  "editions": [
+    {
+      "zip": "dist/Example_Pack_Server_26.4.*.zip",
+      "previous_zip": "release/published/Example_Pack_Server_26.4.1.0.0.zip",
+      "previous_zip_sha1": "..."
+    }
+  ],
+  "removals_approved": [
+    {
+      "item": "res function example:keep/old_hook",
+      "quote": "user, 2026-11-13: \"drop the old hook\"",
+      "changelog": "Removed the old hook",
+      "previous_zip_sha1": "..."
+    }
+  ],
+  "mc": "26.4",
+  "extra_zips": [],
+  "build_types": [
+    "castle",
+    "dungeon"
+  ],
+  "copies": 2,
+  "structures": [
+    {
+      "id": "example:keep",
+      "dimension": "minecraft:overworld",
+      "expect": {
+        "loot_containers": 4,
+        "trial_spawners": 2,
+        "vaults": 1,
+        "named:Skeletal Knight": 3
+      }
+    }
+  ],
+  "probes": [
+    {
+      "name": "boss summons with 500 health",
+      "setup": [
+        "execute positioned {x} {y} {z} run function example:keep/boss/spawn"
+      ],
+      "checks": [
+        {
+          "cmd": "execute if entity @e[tag=example.boss,limit=1]",
+          "expect": "Test passed",
+          "within_s": 10
+        },
+        {
+          "cmd": "data get entity @e[tag=example.boss,limit=1] Health",
+          "expect": "has the following entity data: 500(\\.0)?f"
+        }
+      ],
+      "teardown": [
+        "kill @e[tag=example.boss]"
+      ]
+    },
+    {
+      "name": "NEGATIVE: boss health is not 501",
+      "negative": true,
+      "setup": [
+        "execute positioned {x} {y} {z} run function example:keep/boss/spawn"
+      ],
+      "checks": [
+        {
+          "cmd": "data get entity @e[tag=example.boss,limit=1] Health",
+          "expect": "has the following entity data: 501(\\.0)?f",
+          "within_s": 5
+        }
+      ],
+      "teardown": [
+        "kill @e[tag=example.boss]"
+      ]
+    }
+  ],
+  "manual": [
+    "A player opens the vault with the pack's key",
+    "The boss music plays in the arena"
+  ],
+  "install": {
+    "world": "Example Preview",
+    "replace": [
+      "Example_Pack*.zip"
+    ]
+  },
+  "skip": [
+    {
+      "scenario": "probes",
+      "why": "example only: no boss in this pack"
+    }
+  ]
+}
