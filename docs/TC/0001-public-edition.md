@@ -46,3 +46,11 @@ Opened 2026-12-30 09:54. Status: in progress.
 - **Checks:** file trees unchanged by the rewrite; the gate passes on files and history, and fails on the name planted in another file.
 - **Result:** as planned; trees, dates and messages are the same before and after the rewrite. The gate passes, and fails in a scratch clone
   on the name planted in the README and on a commit by a lookalike author.
+
+## Revision 4: a plugin icon
+- **Reason:** the plugin directory warns without one, and may only take it with the first submission. The user picked the forge design.
+- **Plan:** `.claude-plugin/icon.png`, 1024 x 1024, and `tools/make_icon.py`, which draws it (voxels from code, no game texture). One spark
+  that touched the block moves clear of it. No design vet: the user approved the picture.
+- **Checks:** the script redraws the same bytes; no metadata in the file; the gate fails while the two files are unlisted, then passes; the
+  plugin validates with no icon warning.
+- **Result:** as planned. Tests with no settings: 582 passed, 0 failed, 91 skipped.

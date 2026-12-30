@@ -1,3 +1,4 @@
+.claude-plugin/icon.png
 .claude-plugin/plugin.json
 .gitattributes
 .gitignore
@@ -217,4 +218,5 @@ tests/test_trial.py
 tests/test_vox.py
 tools/leak_allow.json
 tools/leak_gate.py
+tools/make_icon.py
 tools/run_tests.py
