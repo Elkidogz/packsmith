@@ -85,4 +85,5 @@ Opened 2026-12-30 09:54. Status: in progress.
 - **Result:** as designed. From an empty config folder the real download gave MCDDD 3.12.2 (with 26.3 and 26.4 data) and MCJIG, both tried out
   before the swap. Through the real static step: a clean 26.4 pack PASS; a broken one FAIL, 2 errors; a 26.2 target, which has no data, NOT
   VALIDATED and the release NOT PASSED. Tests with no settings: 590 passed, 0 failed, 91 skipped. The gate failed while the two new files were
-  unlisted. Not tried: the viewer line at the end of a full server run (its own test only), and the agents in a live session.
+  unlisted. A full run on a real 26.4 server, with only
+  the downloaded checkers: static PASS, load PASS, result PASSED, and the viewer line last. Not tried: the agents in a live session.
