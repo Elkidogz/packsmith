@@ -50,3 +50,4 @@ lollipop tree is a failure even if every file validates.
 ## Report
 For each tree: id, forest, method and arguments, size, blocks, tiles, and one line on what makes it special. Then the staging path,
 the catalogue, the load test's line (`scripts/load_test.py`), and anything you could not check.
+Offer the user a look in 3D: they open https://elkonia.com/mcview/ and drop the zip or the `.nbt` files on it; nothing is uploaded.

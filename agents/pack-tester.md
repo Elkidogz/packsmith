@@ -34,7 +34,7 @@ That is all.
 
 - write, create or edit any file, including scripts, the test file and the pack;
 - fix, rerun, or work out why something failed;
-- run any other command than the ones above;
+- run any other command than the ones above, `get_tools.py` included: a row or line that names it goes in your report as it is;
 - call a row a pass unless it says PASS. INFO, SKIP and MANUAL are not passes; a SKIP that says NOT VALIDATED stays in your report.
 
 If the command cannot start, report the exact error and stop.

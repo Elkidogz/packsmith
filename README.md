@@ -36,6 +36,25 @@ The agents write to a staging folder, never into your pack, and never commit. Ad
 2. Try it in one session: `claude --plugin-dir <path to this folder>`. To keep it, add the folder to a plugin marketplace of your own and
    install it with `/plugin`.
 3. `pip install numpy pillow` (and `pytest pyyaml` if you want to run the tests).
+4. `python scripts/get_tools.py` gets the two checkers the tests use. See the next section first.
+
+## The checker and the viewer
+
+Packsmith works with three free tools by the same author, at [elkonia.com](https://elkonia.com/mcdatapack/):
+
+| tool | what for | how |
+|---|---|---|
+| [MCDDD](https://elkonia.com/mcddd/) | finds what makes Minecraft skip a file or refuse a pack. The first test of every run | `get_tools.py` |
+| [MCJIG](https://elkonia.com/mcjig/) | finds broken jigsaw pools and connectors | `get_tools.py` |
+| [MCVIEW](https://elkonia.com/mcview/) | shows your structures in 3D: walk through them, floor by floor | open the page and drop your zip on it |
+
+- **`get_tools.py` downloads programs, and Packsmith then runs them on your computer.** They come over https from elkonia.com and nowhere else;
+  that address is the only thing that vouches for them. It keeps the date and the SHA-256 of what it got in `~/.packsmith/tools`. Nothing
+  downloads unless you run it. Run it again to update; `--status` shows what you have.
+- **Without MCDDD a release cannot pass**, and every other run says NOT VALIDATED.
+- **Privacy.** The downloaded checkers send nothing. MCVIEW opens a dropped pack in your browser and does not upload it; the site counts
+  the build. If you use the MCDDD web page instead, your files stay in the browser too, but the site records the pack's description and result and
+  lists its name among the last checked packs. A Modrinth link you paste on either page is recorded by name.
 
 ## Requirements
 
@@ -66,7 +85,7 @@ needs a missing setting says which one.
 | `packs_root` | where dp-new puts new packs |
 | `saves` | `dp_test.py --install`, which puts a build into its one test world |
 | `block_colours` | optional: a block colour table, for the colour and lightness checks |
-| `mcddd_dir`, `mcjig_dir` | optional: a static datapack checker and a jigsaw simulator. They are separate tools and not included |
+| `mcddd_dir`, `mcjig_dir` | only if you keep MCDDD or MCJIG somewhere else than `get_tools.py` puts them |
 | `leak_names` | names that must never appear in a zip you ship |
 
 Make the reports with the server jar, in the folder you point the setting at:
@@ -77,7 +96,7 @@ java -DbundlerMainClass=net.minecraft.data.Main -jar server-26.4.jar --all --out
 
 `python scripts/_config.py` lists every setting and where it came from.
 
-**A check that could not run is never a pass.** Without an optional tool its row reads SKIP, NOT VALIDATED, and a release-level run that skipped a
+**A check that could not run is never a pass.** Without its tool a row reads SKIP, NOT VALIDATED, and a release-level run that skipped a
 required check ends in NOT PASSED.
 
 ## Without Claude
@@ -85,6 +104,7 @@ required check ends in NOT PASSED.
 Every script is a normal command line with `--help`. The most useful ones:
 
 ```
+python scripts/get_tools.py --status
 python scripts/dp_new.py my_pack --title "My Pack" --root packs
 python scripts/load_test.py my_pack.zip
 python scripts/dp_test.py run my_pack/tests/dp_test.json --level round

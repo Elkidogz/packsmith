@@ -1,6 +1,6 @@
 ---
 name: dp-test
-description: "Test a Minecraft datapack build (castle, dungeon, village, house, ship, station, dimension) by the testing rulebook - a static check first when one is configured, then the game's own natural copies judged for what only the world shows (liquids flooding in, chests that cannot open, leftover markers, features that never appeared), run by the pack-tester agent. A normal round tests only what changed; a full regression is for full builds and releases. Use after every pack edit, at a full build, and at release."
+description: "Test a Minecraft datapack build (castle, dungeon, village, house, ship, station, dimension) by the testing rulebook - MCDDD's static check first, then the game's own natural copies judged for what only the world shows (liquids flooding in, chests that cannot open, leftover markers, features that never appeared), run by the pack-tester agent. A normal round tests only what changed; a full regression is for full builds and releases. Use after every pack edit, at a full build, and at release."
 ---
 
 # dp-test: testing a build
@@ -11,6 +11,10 @@ description: "Test a Minecraft datapack build (castle, dungeon, village, house, 
 It needs Java and the `server_jar`, `accept_eula` and `vanilla_reports` settings:
 `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/_config.py"` lists what is set. Accepting the Minecraft EULA is the user's to do: ask,
 never set it for them.
+
+**The static check is MCDDD, and every level starts with it.** If `_config.py` shows no `mcddd_dir`, ask the user whether to get it, and
+MCJIG for jigsaw packs, from the author's site. On a yes: `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/get_tools.py"`. It downloads
+programs that then run on their computer, so never do it unasked. On a no, the rows stay NOT VALIDATED and a release cannot pass.
 
 ## Once per pack: the test file
 
@@ -37,7 +41,7 @@ python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/dp_test.py" run <PACK_DIR>/test
 - **The base** is the last zip whose run passed everything in scope, kept in `packsmith_dp_test/last` under the local app data or temp
   folder. Pass `--base` to choose another. A round with no base is refused.
 - **Each changed template must appear** in a copy that was read. Otherwise the row is NOTRUN, and the base stays.
-- **SKIP is not a pass.** A row that says NOT VALIDATED means its tool is not configured.
+- **SKIP is not a pass.** A row that says NOT VALIDATED means its tool is missing or could not run every check.
 
 What the world rows mean:
 
@@ -55,6 +59,12 @@ What the world rows mean:
 | `manual` | what a player must look at, with `/tp` spots |
 
 Every judge plants its own defect in the first copy and must catch it. If it does not, the row is an ERROR.
+
+## See it: MCVIEW
+
+A run on a pack with structures ends with a `see it in 3D` line. Pass it on: the user opens https://elkonia.com/mcview/ and drops the zip on
+it, then walks the build floor by floor in the browser. A dropped pack is not uploaded. It shows the shape, not the game: liquids,
+mobs and terrain still need the test world.
 
 ## Rules
 

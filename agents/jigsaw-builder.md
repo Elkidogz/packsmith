@@ -52,14 +52,16 @@ On every route:
 4. **Gates.**
    - Load: `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/load_test.py" <staging pack or zip>` must print PASS. It boots a throwaway server; run one at
      a time.
-   - Static check, only if the `mcddd_dir` setting is made (`python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/_config.py"` lists the settings): from that
-     folder, `python -m mcddd check <pack> --mc <version>` with 0 errors. If it is not set, report "static check: not
-     validated", never a pass.
-   - Jigsaw graph, only if `mcjig_dir` is set: from that folder, `python -m mcjig graph <zip> --json`, then
-     `simulate <zip> --seeds 8`. Not set: report "jigsaw graph: not validated".
+   - Static check with MCDDD, always: `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/_config.py"` prints its folder (`mcddd_dir`).
+     From that folder, `python -X utf8 -m mcddd check <pack> --mc <version> --fail-on error` with 0 errors, and no note that a check
+     was left out (MCD901, MCD905). If it is not there, report "static check: not validated", never a pass, and pass on the
+     offer: `scripts/get_tools.py` downloads it from elkonia.com. Never run that yourself; it is the user's yes to give.
+   - Jigsaw graph, with MCJIG (`mcjig_dir`, printed the same way): from that folder, `python -m mcjig graph <zip> --json`, then
+     `simulate <zip> --seeds 8`. Not there: report "jigsaw graph: not validated"; `get_tools.py` gets it too.
    - `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/build_check.py" FILE.nbt ...` on each template people walk in (`--piece` for a room or tile that joins
      others). Report each finding you did not fix, with the reason.
    - `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/set_compare.py" FILE.nbt ...` on each set of whole-building variants: one building recoloured is not variety.
    - `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/rubric_score.py" <staging> --top 15`: a report to look at, not a gate.
 5. **Report.** The gate output lines, the tile count and depth, and what still needs a placement test: `capture_readback.py` for a
    capture, `capture_readback.py --proc` for a kit build, and for an authored one a natural copy read by `dp_test.py`.
+   Offer the user a look in 3D: they open https://elkonia.com/mcview/ and drop the zip or the `.nbt` files on it; nothing is uploaded.

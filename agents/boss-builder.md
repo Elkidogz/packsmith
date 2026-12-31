@@ -28,9 +28,10 @@ You build one boss fight. Read `${CLAUDE_PLUGIN_ROOT}/references/boss_patterns.m
 4. **Gates:**
    - Load: `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/load_test.py" <staging pack or zip>` must print PASS. It boots a throwaway server; run one at
      a time.
-   - Static check, only if the `mcddd_dir` setting is made (`python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/_config.py"` lists the settings): from that
-     folder, `python -m mcddd check <pack> --mc <version>` with 0 errors. If it is not set, report "static check: not
-     validated", never a pass.
+   - Static check with MCDDD, always: `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/_config.py"` prints its folder (`mcddd_dir`).
+     From that folder, `python -X utf8 -m mcddd check <pack> --mc <version> --fail-on error` with 0 errors, and no note that a check
+     was left out (MCD901, MCD905). If it is not there, report "static check: not validated", never a pass, and pass on the
+     offer: `scripts/get_tools.py` downloads it from elkonia.com. Never run that yourself; it is the user's yes to give.
    - Follow the chain by hand: summon, tag, tick, death path, drop.
 5. **Report.** The files, the spec, the real gate lines, and what nobody has played yet: phase timing, leash, withdraw, loot
    delivery, and the moon gate (the overworld's day count mod 8). A Nether boss has no moon of its own: whether the gate applies is

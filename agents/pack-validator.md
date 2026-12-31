@@ -20,15 +20,15 @@ in `${CLAUDE_PLUGIN_ROOT}/references/test_rulebook.md`. A check worth repeating 
 | check | command | notes |
 |---|---|---|
 | server load | `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/load_test.py" <zip> [--structures]` | Boots a throwaway headless server. One at a time. |
-| static | from the `mcddd_dir` folder: `python -m mcddd check <pack> --mc <ver>` | Optional tool. Not configured: "not validated". |
-| jigsaw graph | from the `mcjig_dir` folder: `python -m mcjig graph <zip> --json`, `simulate <zip> --seeds 8` | Optional tool. `simulate` rejects +x/+z edge tiles the game places: trust a region read-back over it. |
+| static | from the `mcddd_dir` folder: `python -m mcddd check <pack> --mc <ver>` | MCDDD. Not there, or it says it left a check out (MCD901, MCD905): "not validated", and say that `scripts/get_tools.py` gets it (the user runs it, not you). |
+| jigsaw graph | from the `mcjig_dir` folder: `python -m mcjig graph <zip> --json`, `simulate <zip> --seeds 8` | MCJIG, from `get_tools.py` too. `simulate` rejects +x/+z edge tiles the game places: trust a region read-back over it. |
 | trial read-back | `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/trial_readback.py" <scaffold_trial staging> [--pack <folder>]...` | Reads every spawner and vault back field by field and compares each key with its vault. |
 | function probes | a short script using `${CLAUDE_PLUGIN_ROOT}/scripts/vendor/test_server.py` (`isolate()`, `boot(zip)`, `s.rcon(cmd)`, `load_errors(s.log())`) | Read back scores and entities. Always include a negative that must fail. Keep the server in the temp folder. |
 | mob census | `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/mob_census.py" <zip> [--expect mobs.json]` | Every mob the pack can put in a structure, by source. Macro summons are listed as unresolved. |
 | marker reach | `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/marker_reach.py" <zip> [--structure ID] [--seeds 8] [--radius R]` | The block farthest from its nearest marker, over jigsaw layouts. Needs `mcjig_dir`. |
 | boss chain | read the pack | For each boss: summon, tag, tick, death path, drop; every `function ns:...` exists. |
 
-`python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/_config.py"` prints which tools are configured.
+`python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/_config.py"` prints where each tool is.
 
 Report:
 - each command and its exit code, with the real output lines that matter;

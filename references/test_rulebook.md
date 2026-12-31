@@ -6,9 +6,10 @@ checks that already exist, on the cheapest agent that can run them.
 
 ## R1. The static check is the first test, every time
 
-- With a static checker configured (`mcddd_dir`), its errors stop the round before any server boots. It runs on the WHOLE
+- The static checker is MCDDD (`scripts/get_tools.py` gets it, once the user agrees). Its errors stop the round before any server boots. It runs on the WHOLE
   pack at every level: it reports a dangling reference at the unchanged file that names the renamed or deleted one.
-- Without one the row prints SKIP and says so. A SKIP is never a pass: the server load is then the only validity check.
+- Without it the row prints SKIP, and with a part of its data missing WARN; both say NOT VALIDATED, and neither is a pass: the
+  server load is then the only validity check.
 - A static check proves the files are valid (syntax, schemas, ids, commands). A server test never repeats that. It does
   not see everything: broken processor lists and trial spawner configs have passed one. The server load is the backstop.
 

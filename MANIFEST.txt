@@ -127,6 +127,7 @@ scripts/design_check.py
 scripts/dimension_new.py
 scripts/dp_new.py
 scripts/dp_test.py
+scripts/get_tools.py
 scripts/jigsaw_capture.py
 scripts/jigsaw_new.py
 scripts/leak_check.py
@@ -198,6 +199,7 @@ tests/test_dimension.py
 tests/test_dp_new.py
 tests/test_dp_test.py
 tests/test_dp_test_features.py
+tests/test_get_tools.py
 tests/test_inventory_design.py
 tests/test_kit.py
 tests/test_leak_check.py

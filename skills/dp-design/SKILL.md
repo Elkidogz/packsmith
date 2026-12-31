@@ -69,8 +69,9 @@ are for thinking about the shape before any template exists. Show them to the us
 
 ## 6. Renders and the building gate
 
-Save images of every build in `design/renders/`: the first template, then the assembled structure. Use whatever renderer you have, the
-preview images the scripts write, or screenshots from the test world.
+Save images of every build in `design/renders/`: the first template, then the assembled structure. Offer the user
+MCVIEW, the 3D viewer made for this: they open https://elkonia.com/mcview/, drop the zip or the `.nbt` files on it (nothing is uploaded),
+walk the build and save pictures from its menu. The preview images the scripts write and screenshots from the test world do too.
 
 Every building file also goes through `python -I -X utf8 "${CLAUDE_PLUGIN_ROOT}/scripts/build_check.py" FILE ...` before the user sees
 it: a way in, landings, stairs two wide, every storey reached, no low lanterns, no bare rooms, no unrailed drops. Run `set_compare.py`

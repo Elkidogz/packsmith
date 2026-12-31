@@ -20,7 +20,7 @@ Levels (rulebook ):
   full    - the static check plus every scenario on everything (a full build).
   release - full plus zip, leak, design and jigsaw.
 
-Order: the static check (MCDDD, an optional tool) first; errors stop the round and no server boots. Then ONE throwaway server (dependency packs
+Order: the static check (MCDDD; get_tools.py gets it) first; errors stop the round and no server boots. Then ONE throwaway server (dependency packs
 enabled at world creation) reads NATURAL copies of the structures in their own dimension and judges the build:
   natural  copies found (locate from several origins until each changed template is in a copy; else NOTRUN)
   fluid    water or lava the game left where the piece's template holds a non-fluid block (or explicit air)
@@ -265,7 +265,7 @@ def summary_lines(head: str, rows: list, reserve: int = 0) -> list:
 
 
 def not_validated(rows) -> list:
-    """The checks whose tool is not configured (Run.row keeps the flag in the row's detail)."""
+    """The checks whose tool is missing or could not run them all (Run.row keeps the flag in the row's detail)."""
     return [r["scenario"] for r in rows if (r.get("detail") or {}).get("not_validated")]
 
 
@@ -282,7 +282,14 @@ def verdict_line(rows, level: str) -> str:
     skipped = not_validated(rows)
     code = exit_code(rows, level)
     word = {0: "PASSED", 1: "NOT PASSED", 3: "ERROR"}[code]
-    return f"result: {word}" + (f"; NOT VALIDATED (tool not configured): {', '.join(skipped)}" if skipped else "")
+    return f"result: {word}" + (f"; NOT VALIDATED (tool missing or incomplete): {', '.join(skipped)}" if skipped else "")
+
+
+def viewer_lines(z: Path) -> list:
+    """Where to look at the build. The page is offered, never opened: that is the user's to do."""
+    with zipfile.ZipFile(z) as zf:
+        seen = any(re.match(r"data/[^/]+/structures?/.+\.nbt$", n) for n in zf.namelist())
+    return [f"see it in 3D: open {_config.MCVIEW} and drop {z.name} on it (the pack stays on your computer)"] if seen else []
 
 
 def base_may_advance(rows) -> bool:
@@ -357,8 +364,8 @@ def s_static(run: Run, ctx: dict):
     """MCDDD on the WHOLE pack, every level (never filter its errors - it reports a
     dangling reference at the unchanged file that refers to it). Errors stop the round."""
     d = _config.path("mcddd_dir")
-    if d is None:                                      # optional tool: a SKIP, never a PASS; the server still runs
-        return run.row("static", "SKIP", f"NOT VALIDATED: no static checker; {_config.how('mcddd_dir')}", not_validated=True)
+    if d is None:                                      # a SKIP, never a PASS; the server still runs
+        return run.row("static", "SKIP", f"NOT VALIDATED: MCDDD is not here; {_config.how('mcddd_dir')}", not_validated=True)
     if not d.is_dir():
         ctx["static_failed"] = True
         return run.row("static", "ERROR", f"mcddd_dir is set but is not a folder: {d}")
@@ -381,7 +388,8 @@ def s_static(run: Run, ctx: dict):
         return run.row("static", "FAIL", line + f"; first: {e.get('code')} {e.get('path') or '<pack>'}: "
                        f"{(e.get('message') or '')[:90]}", errors=errs)
     if not rep.get("complete", False):
-        return run.row("static", "WARN", "MCDDD did not complete its checks; " + line)
+        return run.row("static", "WARN", f"NOT VALIDATED: MCDDD could not run every check for {ctx['mc']}; " + line, codes=codes,
+                       not_validated=True)
     run.row("static", "WARN" if c["warning"] else "PASS", line, codes=codes)
 
 
@@ -421,7 +429,7 @@ def s_jigsaw(run: Run, ctx: dict):
         if not any("/worldgen/template_pool/" in n for n in zf.namelist()):
             return run.row("jigsaw", "SKIP", "no template pools in the zip")
     if d is None:
-        return run.row("jigsaw", "SKIP", f"NOT VALIDATED: no jigsaw checker; {_config.how('mcjig_dir')}", not_validated=True)
+        return run.row("jigsaw", "SKIP", f"NOT VALIDATED: MCJIG is not here; {_config.how('mcjig_dir')}", not_validated=True)
     if not d.is_dir():
         return run.row("jigsaw", "ERROR", f"mcjig_dir is set but is not a folder: {d}")
     p = _tool(run, [sys.executable, "-X", "utf8", "-m", "mcjig", "graph", str(ctx["zip"]), "--json"], cwd=d)
@@ -2330,7 +2338,8 @@ def cmd_run(a) -> int:
     order = {n: i for i, n in enumerate(["scope", "skipped"] + ORDER)}
     run.rows.sort(key=lambda r: order.get(r["scenario"], 99))
     head = (f"dp_test {cfg['pack']} [{level}] {z.name} sha256 {ctx['sha'][:12]} in {time.time() - t0:.0f}s")
-    lines = summary_lines(head, run.rows, reserve=2 if keep else 1)
+    view = viewer_lines(z)
+    lines = summary_lines(head, run.rows, reserve=(2 if keep else 1) + len(view))
     lines.append(verdict_line(run.rows, level))
     code = exit_code(run.rows, level)
     advanced = base_may_advance(run.rows) and level in ("round", "full", "release")
@@ -2353,6 +2362,7 @@ def cmd_run(a) -> int:
     lines.append("base for the next round: " + ("this zip" if advanced else f"unchanged ({why_not})"))
     if keep:
         lines.append(kept["line"])
+    lines += view
     report = {"pack": cfg["pack"], "zip": z.name, "sha256": ctx["sha"], "level": level, "scenarios": names,
               "seconds": round(time.time() - t0), "rows": run.rows, "exit": code, "base_advanced": advanced}
     if keep:

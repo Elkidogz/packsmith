@@ -92,6 +92,7 @@ jigsaw each, support piers as `feature_pool_element`s using `block_column` downw
 ## Tools
 
 - `scripts/jigsaw_new.py`, `capture_build.py`, `capture_readback.py`, `load_test.py`, `marker_reach.py`.
-- **MCJIG** (optional, the `mcjig_dir` setting): `python -m mcjig graph <zip> [--json]` finds missing pools, dead connectors and
-  unreachable pools; `simulate <zip> --seeds 8` tries layouts. `dp_test.py` runs both when it is configured.
-- **MCDDD** (optional, the `mcddd_dir` setting): `python -m mcddd check <pack> --mc <ver>`, a static checker.
+- **MCJIG** (`scripts/get_tools.py` gets it): `python -m mcjig graph <zip> [--json]` finds missing pools, dead connectors and
+  unreachable pools; `simulate <zip> --seeds 8` tries layouts. `dp_test.py` runs both when it is there.
+- **MCDDD** (`scripts/get_tools.py` gets it): `python -m mcddd check <pack> --mc <ver>`, the static checker.
+- **MCVIEW**: https://elkonia.com/mcview/ shows a dropped zip or `.nbt` in 3D, in the browser.
