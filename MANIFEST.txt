@@ -1,4 +1,5 @@
 .claude-plugin/icon.png
+.claude-plugin/marketplace.json
 .claude-plugin/plugin.json
 .gitattributes
 .gitignore

@@ -32,9 +32,20 @@ The agents write to a staging folder, never into your pack, and never commit. Ad
 
 ## Install
 
-1. Get this folder onto your machine.
-2. Try it in one session: `claude --plugin-dir <path to this folder>`. To keep it, add the folder to a plugin marketplace of your own and
-   install it with `/plugin`.
+1. In Claude Code (2.1.275 or later):
+
+   ```
+   /plugin install packsmith --marketplace Elkidogz/packsmith
+   ```
+
+   On an older version, run these two:
+
+   ```
+   /plugin marketplace add Elkidogz/packsmith
+   /plugin install packsmith@packsmith
+   ```
+
+2. To try it for one session, or to work on it: `git clone https://github.com/Elkidogz/packsmith`, then `claude --plugin-dir packsmith`.
 3. `pip install numpy pillow` (and `pytest pyyaml` if you want to run the tests).
 4. `python scripts/get_tools.py` gets the two checkers the tests use. See the next section first.
 

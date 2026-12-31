@@ -87,3 +87,9 @@ Opened 2026-12-30 09:54. Status: in progress.
   VALIDATED and the release NOT PASSED. Tests with no settings: 590 passed, 0 failed, 91 skipped. The gate failed while the two new files were
   unlisted. A full run on a real 26.4 server, with only
   the downloaded checkers: static PASS, load PASS, result PASSED, and the viewer line last. Not tried: the agents in a live session.
+
+## Revision 6: install from GitHub
+- **Reason:** the user chose to publish the repository; the README had no install command.
+- **Plan:** `.claude-plugin/marketplace.json`, which lists this one plugin, and the install commands in the README. The leak gate accepts the
+  repository's address on those lines only. No design vet: trivial.
+- **Checks:** the plugin and the marketplace file validate; the leak gate passes; after the push, an install from the public address.

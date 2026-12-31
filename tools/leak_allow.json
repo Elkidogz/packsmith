@@ -28,5 +28,25 @@
   "file": "LICENSE",
   "text": "Copyright (c) 2026 Elkidogz",
   "reason": "the author's chosen public name"
+ },
+ {
+  "file": ".claude-plugin/marketplace.json",
+  "text": "\"name\": \"Elkidogz\"",
+  "reason": "the author's chosen public name"
+ },
+ {
+  "file": "README.md",
+  "text": "/plugin install packsmith --marketplace Elkidogz/packsmith",
+  "reason": "the repository's public address"
+ },
+ {
+  "file": "README.md",
+  "text": "/plugin marketplace add Elkidogz/packsmith",
+  "reason": "the repository's public address"
+ },
+ {
+  "file": "README.md",
+  "text": "2. To try it for one session, or to work on it: `git clone https://github.com/Elkidogz/packsmith`, then `claude --plugin-dir packsmith`.",
+  "reason": "the repository's public address"
  }
 ]

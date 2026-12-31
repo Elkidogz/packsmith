@@ -1,0 +1,14 @@
+{
+  "name": "packsmith",
+  "description": "Packsmith: build and test Minecraft Java datapacks with Claude Code.",
+  "owner": {
+    "name": "Elkidogz"
+  },
+  "plugins": [
+    {
+      "name": "packsmith",
+      "source": "./",
+      "description": "Build Minecraft Java datapacks (26.3 and 26.4) and test them on a real headless server."
+    }
+  ]
+}
